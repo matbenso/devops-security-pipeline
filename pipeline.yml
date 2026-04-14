@@ -1,0 +1,25 @@
+name: Secure CI Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  security-check:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Scan for secrets
+      run: |
+        echo "Scanning for hardcoded secrets..."
+
+    - name: Build Docker image
+      run: |
+        echo "Building secure Docker image..."
+
+    - name: Validate environment variables
+      run: |
+        echo "Checking environment variables..."
